@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-app-bridge-sdk"
+version = "1.0.0"
+description = "Zero-dependency Unitree App/DDS state bridge schema, safety-gated task command orchestrator, and offline session replay diagnoser."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
+
+[project.scripts]
+unitree-app-bridge = "unitree_app_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,12 @@
+{
+  "schema": "guma_unitree_app_state/1.0",
+  "robot_profile": "g1_29dof",
+  "seq": 1,
+  "timestamp_ms": 1000.0,
+  "mode": "stand",
+  "battery_soc_pct": 84.0,
+  "max_motor_temp_c": 39.5,
+  "torso_grav_z": -0.98,
+  "estop_active": false,
+  "fault_codes": []
+}

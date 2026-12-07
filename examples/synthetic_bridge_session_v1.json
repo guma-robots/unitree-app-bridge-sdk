@@ -1,0 +1,64 @@
+{
+  "schema": "guma_unitree_app_session/1.0",
+  "session_id": "synthetic_g1_app_bridge_session_01",
+  "events": [
+    {
+      "kind": "state",
+      "payload": {
+        "schema": "guma_unitree_app_state/1.0",
+        "robot_profile": "g1_29dof",
+        "seq": 1,
+        "timestamp_ms": 1000.0,
+        "mode": "stand",
+        "battery_soc_pct": 84.0,
+        "max_motor_temp_c": 39.5,
+        "torso_grav_z": -0.98,
+        "estop_active": false,
+        "fault_codes": []
+      }
+    },
+    {
+      "kind": "command",
+      "now_ms": 1040.0,
+      "payload": {
+        "schema": "guma_unitree_app_cmd/1.0",
+        "action": "query_state"
+      }
+    },
+    {
+      "kind": "command",
+      "now_ms": 1100.0,
+      "payload": {
+        "schema": "guma_unitree_app_cmd/1.0",
+        "action": "navigate_waypoint",
+        "params": {
+          "waypoint_id": "WP_LOBBY",
+          "max_vx_mps": 0.55
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "payload": {
+        "schema": "guma_unitree_app_state/1.0",
+        "robot_profile": "g1_29dof",
+        "seq": 2,
+        "timestamp_ms": 1250.0,
+        "mode": "walk",
+        "battery_soc_pct": 83.8,
+        "max_motor_temp_c": 41.2,
+        "torso_grav_z": -0.98,
+        "estop_active": false,
+        "fault_codes": []
+      }
+    },
+    {
+      "kind": "command",
+      "now_ms": 1300.0,
+      "payload": {
+        "schema": "guma_unitree_app_cmd/1.0",
+        "action": "damping_stop"
+      }
+    }
+  ]
+}
