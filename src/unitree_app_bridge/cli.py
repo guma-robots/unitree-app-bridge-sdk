@@ -1,4 +1,4 @@
-"""CLI for unitree-app-bridge-sdk (offline state check, session replay audit & bridge simulation)."""
+"""CLI for unitree-app-bridge-sdk (live HTTP/WS bridge server + offline state/session audit CLI)."""
 
 from __future__ import annotations
 
@@ -9,13 +9,20 @@ from pathlib import Path
 from typing import List, Optional
 
 from .replay_diag import audit_bridge_session
+from .server import main as serve_main
 from .state_bridge import STATE_SCHEMA, StateBridge, parse_state_frame
 from .task_orchestrator import CMD_SCHEMA, TaskOrchestrator
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Offline Unitree App/DDS state bridge & session audit CLI.")
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] == "serve":
+        return serve_main(raw_argv[1:])
+
+    parser = argparse.ArgumentParser(description="Unitree App/DDS bridge server & offline session audit CLI.")
     sub = parser.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("serve", help="Start the local HTTP + SSE + WebSocket robot bridge server (same as `unitree-bridge`).")
 
     p_st = sub.add_parser("validate-state", help="Validate a single normalized robot state JSON file.")
     p_st.add_argument("--state", type=Path, required=True)
@@ -27,7 +34,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     sub.add_parser("simulate-bridge", help="Run a deterministic in-memory state + command + E-stop simulation.")
 
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw_argv)
     try:
         if args.cmd == "validate-state":
             doc = json.loads(args.state.read_text(encoding="utf-8"))

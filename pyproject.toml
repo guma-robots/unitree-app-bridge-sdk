@@ -4,14 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-app-bridge-sdk"
-version = "1.0.0"
-description = "Zero-dependency Unitree App/DDS state bridge schema, safety-gated task command orchestrator, and offline session replay diagnoser."
+version = "2.0.0"
+description = "Local HTTP, SSE & WebSocket control and telemetry bridge for Unitree G1, H2-X, Go2, As2 & B2 robots — with built-in 2D physics simulator, browser cockpit, optional unitree_sdk2_python backend, and unconditional E-stop priority."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
+dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
 
 [project.scripts]
+unitree-bridge = "unitree_app_bridge.server:main"
 unitree-app-bridge = "unitree_app_bridge.cli:main"
 
 [tool.setuptools.packages.find]

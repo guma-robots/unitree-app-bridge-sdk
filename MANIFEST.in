@@ -1,0 +1,8 @@
+include LICENSE
+include NOTICE
+include README.md
+include README_zh.md
+include COMMERCIAL_LICENSE.md
+recursive-include examples *.json
+recursive-include docs *.svg
+recursive-include tests *.py

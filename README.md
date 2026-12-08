@@ -1,57 +1,104 @@
-> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
-
 <div align="center">
-  <h1>Unitree App &amp; DDS Bridge SDK</h1>
-  <p><strong>Lightweight Python state schema, task command orchestrator with unconditional E-stop priority, and session replay CLI for Unitree G1, H2-X, Go2, As2 &amp; B2 robots.</strong></p>
+  <h1>Unitree Unified Local HTTP &amp; WebSocket Control Bridge (<code>unitree-app-bridge-sdk</code>)</h1>
+  <p><strong>Drop-in local HTTP REST, Server-Sent Events (SSE), and RFC 6455 WebSocket bridge for Unitree robots — with a built-in 50 Hz 2D physics simulator (G1 / H2-X / Go2 / As2 / B2), zero-build browser cockpit, model-specific <code>unitree_sdk2_python</code> hardware adapters (G1 / Go2 / B2), and unconditional E-stop priority.</strong></p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
-    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-    <img src="https://img.shields.io/badge/Robots-G1_%7C_H2--X_%7C_Go2_%7C_As2_%7C_B2-0F172A?style=flat-square" alt="Unitree Robots">
-    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+    <span>🌎 <strong>English</strong></span> |
+    <a href="README_zh.md">🇨🇳 简体中文</a>
   </p>
   <p>
-    <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="82%" alt="Unitree Robot State and Navigation Map Bridge"></a><br>
-    <sub>Click the animation to watch the full 1080p GUMA Robots Studio viewport clip</sub>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="Apache-2.0 License"></a>
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Sim-G1_%7C_H2--X_%7C_Go2_%7C_As2_%7C_B2-0F172A?style=flat-square" alt="Sim Profiles">
+    <img src="https://img.shields.io/badge/SDK2_Adapters-G1_%7C_Go2_%7C_B2-16A34A?style=flat-square" alt="Verified SDK2 Adapters">
+  </p>
+  <p>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="82%" alt="Unitree Robot State and Control Bridge Demo"></a><br>
+    <sub>Click the animation to watch the full 1080p MP4 clip</sub>
   </p>
 </div>
 
-## What It Does
+## ⚡ 3-Second Quickstart (Built-In Physics Simulator + Browser Cockpit)
 
-- **Unified Robot State Schema**: Normalizes battery, pose, gait mode, and fault flags across Unitree humanoids and quadrupeds into a single JSON contract.
-- **Unconditional E-Stop Priority**: Ensures `emergency_stop` and `damping_stop` commands always bypass task queues and safety locks.
-- **Session Replay &amp; Simulation**: Inspect recorded App/DDS bridge sessions or dry-run multi-command sequences directly in Python.
-
-## ⚡ Quickstart
+Runs on pure Python `3.10+` standard library (`dependencies = []`, zero Node/React build step):
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/unitree-app-bridge-sdk.git
-unitree-app-bridge validate-state --state examples/sample_robot_state_v1.json
-unitree-app-bridge simulate-bridge
+pip install --no-deps git+https://github.com/guma-robots/unitree-app-bridge-sdk.git@v2.0.0
+unitree-bridge --backend sim --robot g1 --port 8899
 ```
 
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/quickstart_terminal_preview.png" width="92%" alt="GUMA Unitree CLI Terminal Preview">
-</p>
-
-## 🏗️ Architecture &amp; Full Stack
-
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/arch_guma_unitree_stack.png" width="96%" alt="GUMA Unitree Full-Stack Architecture">
-</p>
-
-Integrated with **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)** and designed to complement **[GUMA Robots Studio](https://www.lllrobots.com/en/studio.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-app-bridge-sdk)**.
-
-<details>
-<summary><strong>Development &amp; Local Tests</strong></summary>
+Open **`http://127.0.0.1:8899`** in your browser for the live 2D odometry canvas, telemetry gauges, WASD / pointer controls, and one-key `Space` E-stop — or drive the robot from any script / AI agent via REST or WebSocket:
 
 ```bash
+# Read live robot telemetry (mode, battery, max motor temp, pose, velocity, watchdog)
+curl -s http://127.0.0.1:8899/api/v1/state
+
+# Command planar walking velocity (clamped to 0.90x per-robot cap; auto-stops if watchdog expires)
+curl -s -X POST http://127.0.0.1:8899/api/v1/cmd/walk \
+  -H "Content-Type: application/json" \
+  -d '{"vx": 0.45, "vy": 0.0, "vyaw": 0.2}'
+
+# Balance stand / unconditional damping stop / unconditional latched E-stop
+curl -s -X POST http://127.0.0.1:8899/api/v1/cmd/stand -d '{}'
+curl -s -X POST http://127.0.0.1:8899/api/v1/cmd/damp
+curl -s -X POST http://127.0.0.1:8899/api/v1/cmd/estop
+
+# Explicitly clear a latched E-stop (bind to current estop_event_id + dual booleans)
+curl -s -X POST http://127.0.0.1:8899/api/v1/cmd/clear_estop \
+  -H "Content-Type: application/json" \
+  -d '{"operator_confirmed": true, "fault_cleared": true, "estop_event_id": 1}'
+
+# Live Server-Sent Events stream (10 Hz JSON frames)
+curl -N http://127.0.0.1:8899/api/v1/events?hz=10
+```
+
+## 🔌 Connect to a Real Unitree EDU Robot (`--backend sdk2`)
+
+Model-specific [`unitree_sdk2_python`](https://github.com/unitreerobotics/unitree_sdk2_python) adapters are implemented for **Unitree G1** (`rt/lowstate` + `rt/lf/bmsstate` + `g1.loco.LocoClient`), **Go2** (`rt/lowstate` + `rt/sportmodestate` + `go2.sport.SportClient`), and **B2** (`rt/lowstate` + `rt/sportmodestate` + `b2.sport.SportClient`) on Linux over wired Ethernet (requires an **EDU** tier robot; `H2-X` and `As2` are supported in `--backend sim`).
+
+All `--backend sdk2` sessions enforce **Bearer token authentication** (pass `--auth-token <secret>` or copy the auto-generated session token printed to `stderr`) and start in **read-only telemetry mode** by default:
+
+```bash
+# Default safe mode: read-only telemetry (walk/stand blocked; authenticated E-stop & damp ALWAYS active)
+unitree-bridge --backend sdk2 --robot g1 --iface eth0 --port 8899
+
+# Enable LocoClient (G1) or SportClient (Go2 / B2) motion commands explicitly:
+unitree-bridge --backend sdk2 --robot go2 --iface eth0 --allow-motion --safety-scale 0.90
+```
+
+## 📡 API &amp; Security Reference
+
+| Method &amp; Path | Purpose | Safety &amp; Access Controls |
+| --- | --- | --- |
+| `GET /` | Built-in HTML5 real-time control &amp; telemetry cockpit | Localhost `127.0.0.1` default, `X-Frame-Options: DENY`, strict CSP, zero CDN |
+| `GET /api/v1/health` | Backend status, robot profile, `auth_required`, velocity caps | Host header validated |
+| `GET /api/v1/state` | Normalized state (`commanded_mode`, `observed_mode`, `telemetry_age_ms`, `pose`, `velocity`, `estop_event_id`, `trail`) | Bearer auth enforced on SDK2 / non-loopback |
+| `GET /api/v1/events` | Server-Sent Events (`text/event-stream`, `?hz=1..20`) | Bounded connections &amp; write timeouts |
+| `GET /ws` | RFC 6455 WebSocket (`state` push + JSON commands) | Validates `Origin`, `Version: 13`, masking, fragmentation, UTF-8, rate limit |
+| `GET /openapi.json` | OpenAPI 3.1 schema for AI agents &amp; tool callers | Always available on allowed Host |
+| `POST /api/v1/cmd/walk` | Velocity command (`vx`, `vy`, `vyaw`) | `0.90x` cap, watchdog, fresh telemetry &amp; fault checks |
+| `POST /api/v1/cmd/stand` | Balance stand (`BalanceStand(0)` on G1 / `BalanceStand()` on Go2 &amp; B2) | Blocked on E-stop/fault/read-only |
+| `POST /api/v1/cmd/damp` | Damping stop (`Damp` + `StopMove`) | **Immediate header-time dispatch — never gated** for authorized callers |
+| `POST /api/v1/cmd/estop` | Latched emergency stop (`Damp` + `StopMove`) | **Immediate header-time dispatch — latches software E-stop even if RPC fails** |
+| `POST /api/v1/cmd/clear_estop` | Clear E-stop latch to `idle` | Requires `operator_confirmed: true`, `fault_cleared: true`, fresh telemetry &amp; matching `estop_event_id` |
+
+## 🛠️ Offline Session Audit &amp; Development
+
+All `v1.x` offline CLI tools remain available under `unitree-app-bridge`:
+
+```bash
+unitree-app-bridge validate-state --state examples/sample_robot_state_v1.json
+unitree-app-bridge audit-session --session examples/synthetic_bridge_session_v1.json --strict
+unitree-app-bridge simulate-bridge
+unitree-app-bridge serve --backend sim --port 8899
+
+# Run full unit + localhost HTTP/SSE/WebSocket integration test suite
 python3 -IB -m unittest discover -s tests -v
 ```
 
-- Pure Python 3.10+ standard library; replay and validation commands never actuate live robot joints.
+## ⚠️ Hardware Safety Note
 
-</details>
+- Bundled velocity envelopes are conservative synthetic defaults; verify official Unitree SKU datasheets, EDU SDK2 tier eligibility, `unitree_mujoco` simulation, a wired hardware E-stop, and a load-rated overhead gantry before commanding real hardware with `--backend sdk2 --allow-motion`.
 
-## License
+## License &amp; Maintainer
 
-Code and documentation are released under [Apache-2.0](LICENSE). Commercial integration &amp; support details are in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Released under the [Apache-2.0 License](LICENSE) (see [NOTICE](NOTICE) and [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)). Maintained by [GUMA Robots](https://www.lllrobots.com/en/opensource-hub.html) (`上海鼓马机器人有限公司`).
