@@ -12,6 +12,9 @@
     <img src="https://img.shields.io/badge/SDK2_Adapters-G1_%7C_Go2_%7C_B2-16A34A?style=flat-square" alt="Verified SDK2 Adapters">
   </p>
   <p>
+    <sub><strong>Systems &amp; Benchmarks:</strong> <a href="https://github.com/guma-robots/guma-robots-studio"><code>guma-robots-studio</code></a> (L0–L6 Spatial Brain + <a href="https://github.com/guma-robots/guma-robots-studio/blob/main/tools/validate_semantic_map.py"><code>validate_semantic_map.py</code></a>) &middot; <a href="https://github.com/guma-robots/guma-motion-studio"><code>guma-motion-studio</code></a> (50 Hz Orchestrator + <a href="https://github.com/guma-robots/guma-motion-studio/blob/main/tools/audit_seam_continuity.py"><code>audit_seam_continuity.py</code></a>) &middot; <a href="https://www.lllrobots.com/studio-demo/">Interactive 3D Studio Sandbox</a> &middot; <a href="https://www.lllrobots.com/en/opensource-hub.html">Open-Source Stack Benchmarks</a></sub>
+  </p>
+  <p>
     <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="82%" alt="Unitree Robot State and Control Bridge Demo"></a><br>
     <sub>Click the animation to watch the full 1080p MP4 clip</sub>
   </p>
