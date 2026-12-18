@@ -1,3 +1,9 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Overseas New Unitree / Event Rental (EXW-DDP, custom quote · `400-160-6010`)**: [**Wholesale Quote**](https://www.lllrobots.com/en/wholesale-quote.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-app-bridge-sdk) | [**Event Rental**](https://www.lllrobots.com/en/services/robot-rental.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-app-bridge-sdk) *(H1-2/H2/H2-X for research & static display only; stage choreography uses G1/R1)*
+> **48-Pt Inspected Used Unitree Export (`400-110-1606`)**: [**JiFuBao (`robotandpet.com`)**](https://robotandpet.com/guides/brand-unitree.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-app-bridge-sdk) — live Shanghai bench-test video & battery health logs
+> **Custom Enterprise Dev & Shanghai Tech Tour**: [**Fleet Control Bridge & Showroom Nav Dev**](https://www.lllrobots.com/studio.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-app-bridge-sdk) | [**Book Shanghai Showroom / Overseas Tech Tour**](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme_top15&utm_campaign=unitree-app-bridge-sdk)
+<!-- JIFUBAO_TOP_DESK:END -->
+
 <div align="center">
   <h1>Unitree Unified Local HTTP &amp; WebSocket Control Bridge (<code>unitree-app-bridge-sdk</code>)</h1>
   <p><strong>Drop-in local HTTP REST, Server-Sent Events (SSE), and RFC 6455 WebSocket bridge for Unitree robots — with a built-in 50 Hz 2D physics simulator (G1 / H2-X / Go2 / As2 / B2), zero-build browser cockpit, model-specific <code>unitree_sdk2_python</code> hardware adapters (G1 / Go2 / B2), and unconditional E-stop priority.</strong></p>
